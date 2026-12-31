@@ -12,15 +12,14 @@ p,h1,h2{margin:0}svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke
 header,.bar,.memory,.field,.caption{display:flex;align-items:center}
 header,footer{position:relative;flex:none;padding:0 var(--edge)}
 header{height:42px}
-#lockup{width:68px;height:auto;cursor:pointer}
-#year{width:40px;height:auto;margin-left:7px}
+#lockup{width:73px;height:auto;cursor:pointer}
+#year{width:39px;height:auto;margin:2px 0 0 6px}
 body{--hot:#dcf64d;--cream:#f8f6ef;--ink:var(--cream);--accent:var(--hot)}
-#year,#lockup{filter:brightness(0) invert(98%) sepia(24%) saturate(250%) hue-rotate(337deg)}
+#year,#lockup{flex:none}
 [data-design="1"]{--hot:#ffd8a7}
 [data-design="2"]{--hot:#ffbddb}
 [data-view=edit] #year,[data-view=done] #year,[data-detached=true] #year{display:none}
 [data-view=poster] #year{display:none}
-#lockup+canvas{flex:none}
 #sound,#help,#back,#restart{position:relative;width:42px;height:44px;flex:none}
 #sound{margin-right:-8px}
 [data-view=home] #sound{margin-left:auto;margin-right:1px}
@@ -156,7 +155,7 @@ footer>section{animation:show .48s ease-out both}
 #instruction{display:flex;align-items:center;justify-content:center;height:22px;opacity:.7;color:var(--ink)}
 #instruction svg{width:18px;margin-right:6px;stroke-width:1.55}
 #printHint{font:450 12px/22px var(--text);letter-spacing:.045em;white-space:pre}
-/* The seven independent press proofs overlap. The printed PNG has no
+/* The independent press proofs overlap. The printed PNG has no
    border. Only these miniature sleeves have rounded white edges. */
 #editions{display:flex;justify-content:center;align-items:center;margin-inline:auto;touch-action:none;isolation:isolate;position:relative;z-index:4}
 #editions button{flex:1;min-width:0;position:relative;touch-action:none;overflow:visible}
@@ -223,9 +222,9 @@ footer>section{animation:show .48s ease-out both}
 
 /* Every UI label uses Space Grotesk for Latin and two optical weights
    of Noto Sans SC. The print canvas keeps its own display typefaces. */
-@font-face{font-family:Plate;src:url('./leaf.woff2?v=thread2') format('woff2');font-display:swap;font-weight:450}
-@font-face{font-family:Plate;src:url('./plate.woff2?v=thread2') format('woff2');font-display:swap;font-weight:600}
-@font-face{font-family:Leaf;src:url('./leaf.woff2?v=thread2') format('woff2');font-display:swap;font-weight:450}
+@font-face{font-family:Plate;src:url('./leaf.woff2?v=guide-dddd0d64') format('woff2');font-display:swap;font-weight:450}
+@font-face{font-family:Plate;src:url('./plate.woff2?v=guide-dddd0d64') format('woff2');font-display:swap;font-weight:600}
+@font-face{font-family:Leaf;src:url('./leaf.woff2?v=guide-dddd0d64') format('woff2');font-display:swap;font-weight:450}
 @font-face{font-family:Ticket;src:url('./ticket.woff2') format('woff2');font-display:swap;font-weight:500}
 @supports(font-variation-settings:normal){
   @font-face{font-family:Ticket;src:url('./ticket.woff2') format('woff2');font-display:swap;font-weight:300 700}
@@ -320,9 +319,9 @@ aside h2{font-size:29px;letter-spacing:.03em}aside .primary{font-size:17px}
 #frameMode button{height:46px;letter-spacing:.055em;flex:1;font-size:15px;color:#a3adc8;border-bottom:2px solid transparent;margin-bottom:-1px}
 #frameMode button[aria-pressed=true]{border-color:var(--cream);color:var(--cream)}
 @media(max-width:360px),(max-height:650px){#monthPick{font-size:12px;padding:0 4px}#monthThumb{width:26px;height:26px}#removeMonth{width:32px}#frameMode{margin-top:0}}
-@font-face{font-family:Block;src:url('./block.woff2') format('woff2');font-display:swap;font-weight:600}
+@font-face{font-family:Block;src:url('./block.woff2?v=guide-dddd0d64') format('woff2');font-display:swap;font-weight:600}
 @font-face{font-family:Slant;src:url('./slant.woff2') format('woff2');font-display:swap;font-weight:400}
-@font-face{font-family:Wish;src:url('./wish.woff2') format('woff2');font-display:swap;font-weight:350 600}
+@font-face{font-family:Wish;src:url('./wish.woff2?v=guide-dddd0d64') format('woff2');font-display:swap;font-weight:350 600}
 [data-view=poster] #studio{opacity:1}
 [data-view=poster] #face{box-shadow:0 1px 2px #01060f40,0 13px 24px -8px #010612aa,0 30px 55px -27px #03091499}
 [data-layout="2"] #face,[data-layout="6"]:not([data-bleed=true]) #face{box-shadow:none;filter:drop-shadow(0 8px 9px #00071683)}
@@ -432,6 +431,20 @@ aside:not(#framing) .primary{background:#fbf6e9;color:#101b37;border-radius:4px}
 #gestureCue.cross:before{width:25px;background-image:var(--crossThread)}
 #gestureCue.touch:before{background:none}
 #threadTip .lift{display:inline-block;margin:0 5px 0 10px;width:14px;height:17px;vertical-align:-.28em;background:var(--liftThread) center/contain no-repeat}
+/* Show how the loom works on the existing instruction line. No second touch target. */
+#key #threadTip.rehearse{position:relative;color:var(--ribbon-ink);font-weight:600;isolation:isolate;padding:0 8px 0 10px}
+#threadTip.rehearse:before,#gestureCue.push{
+  background:#f2eddf var(--band) left center/80px 100% repeat-x;
+  color:var(--ribbon-ink);box-shadow:inset 3px 0 var(--selvedge),0 2px 4px #090a1d40
+}
+#threadTip.rehearse:before{position:absolute;content:'';z-index:-1;top:-5px;bottom:-5px;left:0;right:0}
+#threadTip.rehearse .lift{background-image:var(--pullThread);transform:rotate(180deg);animation:liftCue 1.2s ease-in-out}
+@keyframes liftCue{0%,100%{transform:rotate(180deg)}50%{transform:translateY(-3px) rotate(180deg)}}
+@media(max-height:590px){
+  #threadTip.rehearse:before{top:-2px;bottom:-2px}
+  #threadTip.rehearse .lift{height:13px}
+  #gestureCue.push{font-size:11px;padding:4px 8px}
+}
 #gestureCue.touch:before{content:'';width:8px;height:8px;border:1.5px solid currentColor;border-radius:50%}
 @keyframes lesson{0%,100%{opacity:0}14%,83%{opacity:1}}
 @media(max-height:520px){
@@ -470,7 +483,11 @@ aside:not(#framing) .primary{background:#fbf6e9;color:#101b37;border-radius:4px}
 #editions button[aria-pressed=true]:after{color:var(--cream);font:600 12px/1.4 var(--type);text-decoration:none}
 #editions button[aria-pressed=true]:before{content:'';height:2px;position:absolute;top:calc(100% + 31px);width:9px;left:50%;right:auto;bottom:auto;transform:translateX(-50%);background:var(--cream)}
 @media(max-height:490px){#editions button[aria-pressed=true]:before{top:31px}}
-#editions button canvas{border-radius:3px;border-width:1px}
+#editions button canvas{border-radius:3px;border-width:1px;max-width:132%;max-height:100%}
+@media(max-width:359px){
+  #editions #folio6:after{font-size:10px;letter-spacing:0}
+  #editions button:after{padding-inline:0}
+}
 .ticket,#finish,#save,aside:not(#framing) .bar .primary,#framing #cropUse,#guide #closeGuide{
   position:relative;isolation:isolate;
   color:var(--ribbon-ink);border-radius:2px;
