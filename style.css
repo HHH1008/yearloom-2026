@@ -221,14 +221,16 @@ footer>section{animation:show .48s ease-out both}
 [data-dock=logo][data-view=home] .mast{margin-top:0}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
-/* Lettering */
-@font-face{font-family:Plate;src:url('./plate.woff2') format('woff2');font-display:swap;font-weight:600}
-@font-face{font-family:Leaf;src:url('./leaf.woff2') format('woff2');font-display:swap;font-weight:450}
+/* Every UI label uses Space Grotesk for Latin and two optical weights
+   of Noto Sans SC. The print canvas keeps its own display typefaces. */
+@font-face{font-family:Plate;src:url('./leaf.woff2?v=thread2') format('woff2');font-display:swap;font-weight:450}
+@font-face{font-family:Plate;src:url('./plate.woff2?v=thread2') format('woff2');font-display:swap;font-weight:600}
+@font-face{font-family:Leaf;src:url('./leaf.woff2?v=thread2') format('woff2');font-display:swap;font-weight:450}
 @font-face{font-family:Ticket;src:url('./ticket.woff2') format('woff2');font-display:swap;font-weight:500}
 @supports(font-variation-settings:normal){
   @font-face{font-family:Ticket;src:url('./ticket.woff2') format('woff2');font-display:swap;font-weight:300 700}
 }
-:root{--mono:Ticket,Arial,sans-serif;--type:Ticket,Plate,"PingFang SC","Microsoft YaHei",sans-serif;--text:Ticket,Leaf,"PingFang SC","Microsoft YaHei",sans-serif}
+:root{--mono:Ticket,Arial,sans-serif;--type:Ticket,Plate,"PingFang SC","Microsoft YaHei",sans-serif;--text:var(--type)}
 body,button,input{font-family:var(--type);font-synthesis:none}
 input{font-family:var(--text);font-weight:450}
 #issue{transform:none;font-size:12px;line-height:1.1;padding:0 10px 0 0;margin-right:11px;border-right-color:currentColor;font-weight:500}
@@ -336,7 +338,7 @@ aside h2{font-size:29px;letter-spacing:.03em}aside .primary{font-size:17px}
 #greetings svg{width:16px;stroke-width:1.7}
 #captions[aria-pressed=true] .slash{display:none}
 #captions[aria-pressed=false]{color:#a2acc3}
-#wish{flex:1;width:0;height:100%;font:600 17px/1.2 Wish,Plate,serif;letter-spacing:.08em;user-select:text;-webkit-user-select:text}
+#wish{flex:1;width:0;height:100%;font:600 16px/1.25 var(--type);letter-spacing:.035em;user-select:text;-webkit-user-select:text}
 #wish::placeholder{color:#b2bdd3;font-family:var(--text);font-size:14px}
 #captions,#shuffleWish{font:450 13px var(--text);letter-spacing:.025em;color:rgba(248,246,239,.93);margin-left:16px;white-space:nowrap}
 #captions svg,#shuffleWish svg{margin-right:5px}
@@ -464,8 +466,8 @@ aside:not(#framing) .primary{background:#fbf6e9;color:#101b37;border-radius:4px}
 #photoWays .pict,#monthPick .pict{width:20px;height:20px}
 #photoWays>*,#revise,#undo,#greetings button,[data-view=poster] #adjust{letter-spacing:.035em}
 #photoWays>*{font-size:14px}
-#editions button:after{letter-spacing:.08em}
-#editions button[aria-pressed=true]:after{color:var(--cream);font:600 13px/1.3 Wish,Plate,serif;text-decoration:none}
+#editions button:after{letter-spacing:.04em}
+#editions button[aria-pressed=true]:after{color:var(--cream);font:600 12px/1.4 var(--type);text-decoration:none}
 #editions button[aria-pressed=true]:before{content:'';height:2px;position:absolute;top:calc(100% + 31px);width:9px;left:50%;right:auto;bottom:auto;transform:translateX(-50%);background:var(--cream)}
 @media(max-height:490px){#editions button[aria-pressed=true]:before{top:31px}}
 #editions button canvas{border-radius:3px;border-width:1px}
@@ -482,12 +484,12 @@ aside:not(#framing) .primary{background:#fbf6e9;color:#101b37;border-radius:4px}
   color:var(--selvedge);opacity:.93;mix-blend-mode:multiply;pointer-events:none;
 }
 #finish,#save,.ticket #start,.ticket #fresh,aside:not(#framing) .bar .primary,#framing #cropUse,#guide #closeGuide{
-  font:400 21px/1 Slant,Plate,"PingFang SC",sans-serif;letter-spacing:.105em;
+  font:600 19px/1.16 var(--type);letter-spacing:.055em;
   text-shadow:0 .6px .3px #fff7db6b;
 }
 #finish,#save{padding:0 17px 0 25px;white-space:nowrap}
 .ticket #fresh,.ticket #start{padding:0 22px 0 30px}
-.ticket #fresh:not([hidden])+#start{font:600 15px/1 Wish,Plate,serif;letter-spacing:.045em}
+.ticket #fresh:not([hidden])+#start{font:600 15px/1 var(--type);letter-spacing:.045em}
 .ticket #fresh:not([hidden])+#start:after{top:21%;bottom:21%;opacity:.55}
 #start .send,#fresh .send,#cropUse .send{width:38px;height:24px;stroke-width:2}
 #finish .take{width:30px;height:24px;stroke-width:2}
@@ -504,7 +506,7 @@ footer .primary:active,aside .primary:active{transform:translateY(1px) scaleY(.9
 #save:active,#finish:active{box-shadow:inset 0 2px 4px #271d1657}
 #save:active .collect{transform:translateY(2px)}
 .memory .field{border-radius:2px}
-.memory #completeAll{border:none;position:relative;isolation:isolate;padding:0 10px;color:var(--cream);font:600 14px/1 Wish,Plate,serif;letter-spacing:.03em}
+.memory #completeAll{border:none;position:relative;isolation:isolate;padding:0 10px;color:var(--cream);font:600 14px/1 var(--type);letter-spacing:.03em}
 .memory #completeAll:before{
   content:'';position:absolute;inset:3px 0;top:3px;bottom:3px;left:0;right:0;z-index:-1;
   background:#f2eddf var(--band) left center/88px 100% repeat-x;
@@ -512,7 +514,7 @@ footer .primary:active,aside .primary:active{transform:translateY(1px) scaleY(.9
 }
 .memory #completeAll:active:before{opacity:.34}
 #months button.selected:after{background:#eee6d6 var(--band) left center/96px 100% repeat-x}
-[data-view=poster] .field input::placeholder{font:600 15px/1.2 Wish,Plate,serif;letter-spacing:.08em;opacity:.98}
+[data-view=poster] .field input::placeholder{font:450 15px/1.2 var(--type);letter-spacing:.035em;opacity:.93}
 #byline .pict{width:27px;stroke-width:1.75}
 @media(max-width:374px){
   #save,#finish{padding:0 13px 0 21px;font-size:19px;letter-spacing:.065em}
@@ -568,6 +570,12 @@ header #material{margin-left:4px;padding:0 5px}
 
 /* Single-stroke navigation. The ends need room to curl. */
 svg[data-cord]{stroke-linecap:round;stroke-linejoin:round;stroke-width:2.5}
+svg[data-cord] image{stroke:none;pointer-events:none}
+#sound .pict,#help .pict{height:24px;width:24px}
+#demo .pict{height:19px;width:19px}
+#photoWays .pict{height:21px;width:21px}
+#captions .pict{width:19px;height:19px}
+#finish .take{width:32px;height:26px}
 .caption #prev .pict,.caption #next .pict{width:32px;height:23px}
 .caption #prevName{margin-left:5px}
 .caption #nextName{margin-right:5px}
@@ -609,12 +617,11 @@ svg[data-cord]{stroke-linecap:round;stroke-linejoin:round;stroke-width:2.5}
 @font-face{font-family:Moda;src:url('./moda.woff2') format('woff2');font-display:swap;font-weight:400}
 #verse{font:400 19px/21px Brush,Plate,sans-serif;letter-spacing:.052em;height:21px;margin-left:0}
 #verse.hand{font-size:20px;letter-spacing:.075em}
-#design,#wovenName{font:600 17px/1.1 Plate,sans-serif;letter-spacing:.08em}
-#edition,#wovenType{display:inline-block;font:400 19px/1.2 Moda,serif;text-transform:lowercase;letter-spacing:-.022em;margin-left:8px}
-#edition::first-letter,#wovenType::first-letter{text-transform:uppercase}
+#design,#wovenName{font:600 17px/1.2 var(--type);letter-spacing:.045em}
+#edition,#wovenType{display:inline-block;font:500 13px/1.2 var(--type);text-transform:uppercase;letter-spacing:.075em;margin-left:8px}
 @media(max-width:369px),(max-height:700px){
   #design,#wovenName{font-size:16px}
-  #edition,#wovenType{font-size:17px;margin-left:6px}
+  #edition,#wovenType{font-size:12px;margin-left:6px}
   #verse,#verse.hand{line-height:19px;height:19px}
   #verse,#verse.hand{font-size:17px}
 }
@@ -700,7 +707,7 @@ svg[data-cord]{stroke-linecap:round;stroke-linejoin:round;stroke-width:2.5}
   [data-spread=wide] .hero{gap:10px;flex-direction:column;margin-bottom:18px}
   [data-spread=wide] #finishMode{margin-right:2%;flex-basis:52%}
   [data-spread=wide] #finishMode button{font-size:12px;margin-right:9px}
-  [data-spread=wide] #save{font-size:14px}
+  [data-spread=wide] #save{font-size:16px;padding-left:17px;padding-right:9px}
   [data-spread=wide] #wish{font-size:15px;letter-spacing:0}
   [data-spread=wide] #captions,[data-spread=wide] #shuffleWish{font-size:12px;margin-left:6px}
   [data-spread=wide] #editions button:after{font-size:11px;letter-spacing:0}

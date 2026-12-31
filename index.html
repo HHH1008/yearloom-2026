@@ -9,8 +9,8 @@
   <title>织年 2026 · YEARLOOM</title>
   <link rel="preload" as="image" href="./sample0.webp">
   <link rel="preload" as="image" href="./yarnmark.webp">
-  <link rel="stylesheet" href="./style.css?v=luna1">
-  <script defer src="./loom.js?v=luna1"></script>
+  <link rel="stylesheet" href="./style.css?v=thread2">
+  <script defer src="./loom.js?v=thread2"></script>
 </head>
 <body data-view="home" data-material="0" data-busy="true" data-count="0" data-design="0">
 <main>
@@ -23,10 +23,10 @@
     <canvas id="year" aria-label="2026" width="316" height="101"></canvas>
     <b class="poster" id="printName" aria-live="polite">纯织物</b><span class="poster" id="printNumber"></span><b class="sub" id="heading"></b>
     <span class="sub" id="progress"></span>
-    <button class="poster" id="adjust" aria-label="调整月份"><svg aria-hidden="true" class="pict" viewBox="0 0 24 24"><path d="M2 6h5m6 0h9M2 17h10m6 0h4M7 3h5v6H7zM13 14h5v6h-5z"/></svg><span>调整</span>月份</button>
+    <button class="poster" id="adjust" aria-label="调整月份"><svg aria-hidden="true" class="pict" data-cord="ivory" data-gauge="2.6" viewBox="0 0 24 24"><path d="M2.5 7Q5 6 7 7"/><path d="M12.5 7Q18 7.5 21.5 7"/><path d="M6 7C6 3 12 3 12 7C12 11 6 11 6 7"/><path d="M2.5 17Q7 16.5 12 17"/><path d="M18 17H21.5"/><path d="M12 17C12 13 18 13 18 17C18 21 12 21 12 17"/></svg><span>调整</span>月份</button>
     <button id="restart" class="sub" aria-label="重新开始"><svg aria-hidden="true" class="pict" data-cord="ivory" data-gauge="3.2" viewBox="0 0 27 27"><path d="M6 20 C11 27 25 23 23 12 C21 1 8 1 4 12 Q3 9 4 4 Q3 9 4 12 Q8 13 12 11"/></svg></button>
-    <button id="sound" aria-label="关闭音乐和音效" aria-pressed="true"><svg aria-hidden="true" class="pict" viewBox="0 0 24 24"><path d="M2 10v4M7 6v12M12 3v18M17 6v12M22 10v4"/><path class="muteCut" d="M3 21 21 3"/><path class="muted" d="M3 21 21 3"/></svg></button>
-    <button id="help" class="home" aria-label="玩法说明"><svg aria-hidden="true" class="pict" viewBox="0 0 24 24"><path d="M6 2.6h12L21.4 6v12L18 21.4H6L2.6 18V6L6 2.6ZM9 9c0-3.8 6.2-4.1 6.2-.4 0 2.4-3.2 2.7-3.2 5.1"/><path stroke-width="2.5" d="M12 17.2h.1"/></svg></button>
+    <button id="sound" aria-label="关闭音乐和音效" aria-pressed="true"><svg aria-hidden="true" class="pict" data-cord="ivory" data-gauge="2.7" viewBox="0 0 24 24"><path d="M2.8 10L2.6 14"/><path d="M7.6 6Q7 12 7.5 18"/><path d="M12 3Q12.6 12 12 21"/><path d="M16.6 6Q16.1 13 16.6 18"/><path d="M21.3 10V14"/><path class="muteCut" data-gauge="5.8" d="M3 21 Q11 14 21 3"/><path class="muted" d="M3 21 Q11 14 21 3"/></svg></button>
+    <button id="help" class="home" aria-label="玩法说明"><svg aria-hidden="true" class="pict" data-cord="ivory" data-gauge="2.68" viewBox="0 0 24 24"><path d="M12 2.4C25 2.4 24.5 21.6 12 21.6C-.9 21.6-.6 2.4 12 2.4"/><path d="M9 9C9 5.5 15.5 5.5 15 9.2C14.9 11 11.8 11.2 11.9 13.1"/><path d="M12 17.3L12.1 17.3"/></svg></button>
   </header>
   <div class="mast home">
     <h1 aria-label="织年 YEARLOOM 2026"><img width="1240" height="270" alt="YEARLOOM" src="./yarnmark.webp" draggable="false"></h1>
@@ -47,52 +47,52 @@
     <div class="edit" id="apparatus">
       <div id="monthControl">
         <label id="monthPick">
-          <svg aria-hidden="true" class="pict" viewBox="0 0 24 24"><path d="M12 3H2.5V21H21v-9M3 18l6-6 4 4 3-3 5 5M19 2v6m-3-3h6"/><circle cx="8" cy="8" r="1.5" fill="currentColor" stroke="none"/></svg>
+          <svg aria-hidden="true" class="pict" data-cord="ivory" data-gauge="2.6" viewBox="0 0 24 24"><path d="M12 3.7C8 3.7 3 2 3 7L3 17Q3 21 7 21H17Q21 21 21 17L21 12"/><path d="M3.4 17L9 12.3Q10 12 14 16L17.6 13.8L21 17.5"/><path d="M8.5 8.4L8.7 8.3"/><path d="M18.5 2.3L18.3 8.5"/><path d="M15 5.4Q18 5.8 21.5 5.3"/></svg>
           <canvas id="monthThumb" width="72" height="72" hidden aria-hidden="true"></canvas>
           <span id="monthPrompt">本月照片</span>
           <input type="file" id="monthFile" accept="image/*" aria-label="选择本月照片">
         </label>
-        <button id="removeMonth" hidden aria-label="移除本月照片"><svg aria-hidden="true" class="pict" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+        <button id="removeMonth" hidden aria-label="移除本月照片"><svg aria-hidden="true" class="pict" data-cord="ivory" data-gauge="3.4" viewBox="0 0 24 24"><path d="M6 6Q10 11 18 18"/><path d="M18 6Q14 11 6 18"/></svg></button>
       </div>
       <div id="months" aria-label="选择月份"></div>
       <div id="palette" aria-label="横滑选色，上拉织入"></div>
       <button id="weave" data-progress="0" aria-label="织入"></button>
       <div id="key"><span id="wovenCount">00 / 12</span><small id="threadTip">横滑选色<i class="lift" aria-hidden="true"></i>上拉织入</small><small id="slideLabel">向右推梭</small></div>
     </div>
-    <button id="photoRemove" hidden aria-label="移除照片织样"><svg aria-hidden="true" class="pict" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <button id="photoRemove" hidden aria-label="移除照片织样"><svg aria-hidden="true" class="pict" data-cord="ink" data-gauge="3.4" viewBox="0 0 24 24"><path d="M6 6Q10 11 18 18"/><path d="M18 6Q14 11 6 18"/></svg></button>
     <span id="loading">正在挂起织物…</span>
   </section>
   <footer>
     <section class="home">
       <div class="caption">
         <button id="prev" aria-label="上一幅"><svg aria-hidden="true" class="pict" data-cord="ivory" data-gauge="3.4" viewBox="0 0 35 25"><path d="M32 16 C25 20 17 8 23 6 C29 4 31 15 20 14 Q11 12 4 12 Q9 9 12 5 Q9 9 4 12 Q9 15 12 20"/></svg><span id="prevName">星轨</span></button>
-        <button id="demo" class="identity" aria-label="体验示例"><span id="issue"></span><b id="design"></b><span id="edition"></span><svg aria-hidden="true" class="pict" viewBox="0 0 24 24"><path d="M7 3h10l4 4v10l-4 4H7l-4-4V7l4-4Z"/><path d="M9.5 7.4v9.2l7.2-4.6z" fill="currentColor" stroke="none"/></svg></button>
+        <button id="demo" class="identity" aria-label="体验示例"><span id="issue"></span><b id="design"></b><span id="edition"></span><svg aria-hidden="true" class="pict" data-cord="ivory" data-gauge="2.8" viewBox="0 0 24 24"><path d="M12 2.4C25 2.4 24.5 21.6 12 21.6C-.9 21.6-.6 2.4 12 2.4"/><path d="M10 8.5Q11.6 9 16 12L10 15.5L10 8.5"/></svg></button>
         <button id="next" aria-label="下一幅"><span id="nextName">潮汐</span><svg aria-hidden="true" class="pict" data-cord="ivory" data-gauge="3.4" viewBox="0 0 35 25"><path d="M3 16 C10 20 18 8 12 6 C6 4 4 15 15 14 Q24 12 31 12 Q26 9 23 5 Q26 9 31 12 Q26 15 23 20"/></svg></button>
       </div>
       <div class="bar actions ticket"><button id="fresh" hidden class="primary">开始织年<svg aria-hidden="true" class="pict send" data-cord="ink" data-gauge="3.6" viewBox="0 0 46 26"><path d="M3 17 C11 20 20 7 14 5 C7 2 4 15 17 14 C26 13 34 11 42 13 Q36 8 33 4 Q36 8 42 13 Q37 15 33 22"/></svg></button><button id="start" class="primary">开始织年<svg aria-hidden="true" class="pict send" data-cord="ink" data-gauge="3.6" viewBox="0 0 46 26"><path d="M3 17 C11 20 20 7 14 5 C7 2 4 15 17 14 C26 13 34 11 42 13 Q36 8 33 4 Q36 8 42 13 Q37 15 33 22"/></svg></button></div>
       <div id="photoWays">
-        <label id="photoPick"><svg aria-hidden="true" class="pict" viewBox="0 0 24 24"><path d="M12 3H2.5V21H21v-9M3 18l6-6 4 4 3-3 5 5M19 2v6m-3-3h6"/><circle cx="8" cy="8" r="1.5" fill="currentColor" stroke="none"/></svg><span id="pickName">一张织满</span>
+        <label id="photoPick"><svg aria-hidden="true" class="pict" data-cord="ivory" data-gauge="2.6" viewBox="0 0 24 24"><path d="M12 3.7C8 3.7 3 2 3 7L3 17Q3 21 7 21H17Q21 21 21 17L21 12"/><path d="M3.4 17L9 12.3Q10 12 14 16L17.6 13.8L21 17.5"/><path d="M8.5 8.4L8.7 8.3"/><path d="M18.5 2.3L18.3 8.5"/><path d="M15 5.4Q18 5.8 21.5 5.3"/></svg><span id="pickName">一张织满</span>
           <input type="file" id="photoFile" accept="image/*" aria-label="选择照片织成挂毯">
         </label>
-        <label id="albumPick"><svg aria-hidden="true" class="pict" viewBox="0 0 24 24"><path d="M3 4.5h18V21H3zM7.5 2v5m9-5v5M3 10h18M8 15h1m5 0h2"/></svg>每月一张
+        <label id="albumPick"><svg aria-hidden="true" class="pict" data-cord="ivory" data-gauge="2.6" viewBox="0 0 24 24"><path d="M7 5Q3 4.6 3 8L3 18Q3 21.6 7 21H17Q21 21 21 18V8Q21 5 18 5H7"/><path d="M7 2.5V7.2"/><path d="M17 2.5V7.2"/><path d="M3 11Q11 10.2 21 11"/><path d="M8.5 16L8.8 16"/><path d="M15.3 16L15.6 16"/></svg>每月一张
           <input type="file" id="albumFile" accept="image/*" aria-label="每月一张，选照片织入当月">
         </label>
-        <button id="albumPlay" aria-label="看每月一张示例"><svg aria-hidden="true" class="pict" viewBox="0 0 24 24"><path d="M7 3h10l4 4v10l-4 4H7l-4-4V7l4-4Z"/><path d="M9.5 7.4v9.2l7.2-4.6z" fill="currentColor" stroke="none"/></svg>看示例</button>
+        <button id="albumPlay" aria-label="看每月一张示例"><svg aria-hidden="true" class="pict" data-cord="ivory" data-gauge="2.8" viewBox="0 0 24 24"><path d="M12 2.4C25 2.4 24.5 21.6 12 21.6C-.9 21.6-.6 2.4 12 2.4"/><path d="M10 8.5Q11.6 9 16 12L10 15.5L10 8.5"/></svg>看示例</button>
       </div>
     </section>
     <section class="edit">
-      <div class="memory actions"><div class="field"><label for="keyword" id="monthLabel" aria-label="一月"><svg aria-hidden="true" class="pict" viewBox="0 0 24 24"><path d="M3 21 16.8 3.6a2.6 2.6 0 0 1 3.7 3.7L3 21Zm14.1-14.2 1.1-1.1M19 9c-1 4 3 4 2 8-.7 3.2-4 3.6-8.6 3.6"/></svg></label><input id="keyword" maxlength="8" autocomplete="off" aria-label="本月关键词，可留空" placeholder="本月关键词（选填）" enterkeyhint="done"></div>
+      <div class="memory actions"><div class="field"><label for="keyword" id="monthLabel" aria-label="一月"><svg aria-hidden="true" class="pict" data-cord="ivory" data-gauge="2.48" viewBox="0 0 24 24"><path d="M3 21Q12 7 16 4C19 1 23 5.2 19.7 8Q12 14.4 3 21"/><path d="M19 6C17 10 24 14 20 19C17 22 11 20 13 17Q14 15 16 17"/></svg></label><input id="keyword" maxlength="8" autocomplete="off" aria-label="本月关键词，可留空" placeholder="本月关键词（选填）" enterkeyhint="done"></div>
       <button id="undo"><svg aria-hidden="true" class="pict" data-cord="ivory" data-gauge="3.3" viewBox="0 0 30 26"><path d="M12 21 C20 25 29 20 26 13 C23 6 14 11 4 10 Q9 6 12 3 Q9 6 4 10 Q8 13 11 17"/></svg>撤销</button><button id="completeAll" hidden>一键织完</button></div>
     </section>
     <section class="done">
       <div class="hero"><h2><span id="wovenName"></span><span id="wovenType"></span></h2><p id="inspectHint">拨动上方的线，回看每个月</p></div>
-      <div class="bar actions"><button id="finish" class="primary">取下织物<svg aria-hidden="true" class="pict take" viewBox="0 0 30 24"><g><circle cx="5.7" cy="5.5" r="3.2"/><path d="M8.2 7.5 14 12l13.3 4.3"/></g><g><circle cx="5.7" cy="18.5" r="3.2"/><path d="M8.2 16.5 14 12 27.3 7.7"/></g><circle cx="14" cy="12" r="1.35" fill="currentColor" stroke="none"/></svg></button><button id="revise" class="secondary"><svg aria-hidden="true" class="pict" viewBox="0 0 24 24"><path d="M2 6h5m6 0h9M2 17h10m6 0h4M7 3h5v6H7zM13 14h5v6h-5z"/></svg>调整月份</button></div>
+      <div class="bar actions"><button id="finish" class="primary">取下织物<svg aria-hidden="true" class="pict take" data-cord="ink" data-gauge="2.95" viewBox="0 0 30 24"><g><path d="M27.5 16.6Q14 13 8 8C4.5 11 0 5 4.2 2.7C8 1 11 5 8 8"/></g><g><path d="M27.5 7.4Q14 11 8 16C4.5 13 0 19 4.2 21.3C8 23 11 19 8 16"/></g></svg></button><button id="revise" class="secondary"><svg aria-hidden="true" class="pict" data-cord="ivory" data-gauge="2.6" viewBox="0 0 24 24"><path d="M2.5 7Q5 6 7 7"/><path d="M12.5 7Q18 7.5 21.5 7"/><path d="M6 7C6 3 12 3 12 7C12 11 6 11 6 7"/><path d="M2.5 17Q7 16.5 12 17"/><path d="M18 17H21.5"/><path d="M12 17C12 13 18 13 18 17C18 21 12 21 12 17"/></svg>调整月份</button></div>
     </section>
     <section class="poster">
       <div id="greetings">
         <label for="wish" aria-label="编辑祝福语"><svg viewBox="0 0 24 24"><path d="M11 3q0 8 8 8-8 0-8 9 0-9-8-9 8 0 8-8ZM20 2v5M17.5 4.5h5"/></svg></label>
         <input id="wish" autocomplete="off" maxlength="12" aria-label="海报祝福语，留空不印" placeholder="写一句祝福" enterkeyhint="done">
-        <button id="captions" aria-pressed="true" aria-label="显示月份关键词" hidden><svg aria-hidden="true" class="pict" viewBox="0 0 24 24"><path d="M2 12c5.5-9.2 14.5-9.2 20 0-5.5 9.2-14.5 9.2-20 0Z"/><circle cx="12" cy="12" r="2.6"/><path class="slash" d="M4 4l16 16"/></svg>关键词</button>
+        <button id="captions" aria-pressed="true" aria-label="显示月份关键词" hidden><svg aria-hidden="true" class="pict" data-cord="ivory" data-gauge="2.48" viewBox="0 0 24 24"><path d="M2 12C7 3 17 3 22 12C17 21 7 21 2 12"/><path d="M12 9.7C15.1 9.7 15.1 14.3 12 14.3C8.9 14.3 8.9 9.7 12 9.7"/><path class="slash" d="M4 4L20 20"/></svg>关键词</button>
         <button id="shuffleWish"><svg aria-hidden="true" class="pict" data-cord="ivory" data-gauge="3" viewBox="0 0 31 26"><path d="M4 7 C13 1 17 24 27 19 Q23 17 21 13 Q23 17 27 19 Q24 22 20 23 Q24 22 27 19 C18 24 13 1 4 7 C0 9 2 21 7 20 C15 19 17 3 27 7 Q25 4 21 3 Q25 4 27 7 Q24 9 21 12"/></svg>换一句</button>
       </div>
       <div id="instruction"><svg aria-hidden="true" class="pict" data-cord="ivory" data-gauge="3.2" viewBox="0 0 44 23"><path d="M12 4 Q9 8 4 12 Q8 14 12 19 Q8 14 4 12 C17 8 25 16 40 11 Q35 9 32 4 Q35 9 40 11 Q35 15 32 19"/></svg><span id="printHint"></span></div>
@@ -107,7 +107,7 @@
       </nav>
       <div class="bar actions">
         <div id="finishMode" role="group" aria-label="纯织物构图"><button id="cutOut" aria-pressed="true">透明底</button><button id="fullBleed" aria-pressed="false">满版</button></div>
-        <div class="field"><label id="byline" for="person" aria-label="署名"><svg aria-hidden="true" class="pict" viewBox="0 0 32 24"><path d="M3 21 16.7 3.7c2.4-3.1 6.2.8 3.6 3.4L3 21Zm14-14 1-1M19 8.5c-1 3.8 4.7 4.2 2 9.5-2.5 4.7-10.6 3.8-8.5.1 1.4-2.6 5.4 1.6 10.8 1.6H29"/></svg></label><input id="person" autocomplete="off" placeholder="添加署名" aria-label="添加署名（选填）" maxlength="14" enterkeyhint="done"></div>
+        <div class="field"><label id="byline" for="person" aria-label="署名"><svg aria-hidden="true" class="pict" data-cord="ivory" data-gauge="2.6" viewBox="0 0 32 24"><path d="M3 21Q12 7 16 4C19 1 23 5.2 19.7 8Q12 14.4 3 21"/><path d="M19 6C17 10 24 14 20 19C17 22 11 20 13 17C16 14 21 23 29 18"/></svg></label><input id="person" autocomplete="off" placeholder="添加署名" aria-label="添加署名（选填）" maxlength="14" enterkeyhint="done"></div>
         <button id="save" class="primary">保存海报<svg aria-hidden="true" class="pict collect" data-cord="ink" data-gauge="3.4" viewBox="0 0 30 30"><path d="M14 3 C19 9 13 12 15 19 Q11 15 8 13 Q11 15 15 19 Q18 15 22 12"/><path d="M4 19 C2 29 7 26 14 26 C23 26 28 29 26 19"/></svg></button>
       </div>
     </section>
@@ -118,7 +118,7 @@
     <div class="bar"><h2 id="cropTitle">照片取景</h2><span id="cropRatio">3 × 4</span></div>
     <div id="frameMode" role="group" aria-label="编织方式"><button id="singleMode" aria-pressed="true">一张织满</button><button id="monthlyMode" aria-pressed="false">每月一张</button></div>
     <div id="negative"><canvas id="crop" width="576" height="768" aria-label="拖动照片调整取景，双指缩放"></canvas></div>
-    <div class="bar" id="lens"><button id="smaller" aria-label="缩小"><svg aria-hidden="true" class="pict" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><input type="range" min="100" max="350" step="1" value="100" id="zoom" aria-label="照片缩放"><button id="larger" aria-label="放大"><svg aria-hidden="true" class="pict" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button></div>
+    <div class="bar" id="lens"><button id="smaller" aria-label="缩小"><svg aria-hidden="true" class="pict" data-cord="ivory" data-gauge="3" viewBox="0 0 24 24"><path d="M4 12Q12 12.7 20 12"/></svg></button><input type="range" min="100" max="350" step="1" value="100" id="zoom" aria-label="照片缩放"><button id="larger" aria-label="放大"><svg aria-hidden="true" class="pict" data-cord="ivory" data-gauge="3" viewBox="0 0 24 24"><path d="M4 12Q12 12.7 20 12"/><path d="M12 4Q11.3 12 12 20"/></svg></button></div>
     <p id="cropHelp">拖动取景，双指缩放。原图仅在本机处理。<br>开始编织后，照片织样随草稿保存在本机。</p>
     <div class="bar"><button class="secondary" id="cropCancel">取消</button><button class="primary" id="cropUse">生成织样<svg aria-hidden="true" class="pict send" data-cord="ink" data-gauge="3.6" viewBox="0 0 46 26"><path d="M3 17 C11 20 20 7 14 5 C7 2 4 15 17 14 C26 13 34 11 42 13 Q36 8 33 4 Q36 8 42 13 Q37 15 33 22"/></svg></button></div>
   </div></aside>
@@ -141,7 +141,7 @@
         <div><b>收下你的海报</b>织满后拨线回看，取布后滑动换版<br>轻点邮票盖戳，拖动印章换位置</div></li>
     </ol>
     <button id="previousPiece" hidden>查看上一件作品</button>
-    <button id="albumSample"><svg aria-hidden="true" class="pict" viewBox="0 0 24 24"><path d="M7 3h10l4 4v10l-4 4H7l-4-4V7l4-4Z"/><path d="M9.5 7.4v9.2l7.2-4.6z" fill="currentColor" stroke="none"/></svg>体验每月一张</button>
+    <button id="albumSample"><svg aria-hidden="true" class="pict" data-cord="ivory" data-gauge="2.8" viewBox="0 0 24 24"><path d="M12 2.4C25 2.4 24.5 21.6 12 21.6C-.9 21.6-.6 2.4 12 2.4"/><path d="M10 8.5Q11.6 9 16 12L10 15.5L10 8.5"/></svg>体验每月一张</button>
     <button class="primary" id="closeGuide">知道了</button>
   </div></aside>
 </main>
