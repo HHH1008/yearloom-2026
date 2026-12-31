@@ -12,8 +12,8 @@ p,h1,h2{margin:0}svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke
 header,.bar,.memory,.field,.caption{display:flex;align-items:center}
 header,footer{position:relative;flex:none;padding:0 var(--edge)}
 header{height:42px}
-#lockup{width:73px;height:auto;cursor:pointer}
-#year{width:39px;height:auto;margin:2px 0 0 6px}
+#lockup{width:78px;height:auto;cursor:pointer}
+#year{width:42px;height:auto;margin:2px 0 0 6px}
 body{--hot:#dcf64d;--cream:#f8f6ef;--ink:var(--cream);--accent:var(--hot)}
 #year,#lockup{flex:none}
 [data-design="1"]{--hot:#ffd8a7}
@@ -222,9 +222,9 @@ footer>section{animation:show .48s ease-out both}
 
 /* Every UI label uses Space Grotesk for Latin and two optical weights
    of Noto Sans SC. The print canvas keeps its own display typefaces. */
-@font-face{font-family:Plate;src:url('./leaf.woff2?v=guide-dddd0d64') format('woff2');font-display:swap;font-weight:450}
-@font-face{font-family:Plate;src:url('./plate.woff2?v=guide-dddd0d64') format('woff2');font-display:swap;font-weight:600}
-@font-face{font-family:Leaf;src:url('./leaf.woff2?v=guide-dddd0d64') format('woff2');font-display:swap;font-weight:450}
+@font-face{font-family:Plate;src:url('./leaf.woff2?v=photo-eb7858e3') format('woff2');font-display:swap;font-weight:450}
+@font-face{font-family:Plate;src:url('./plate.woff2?v=photo-eb7858e3') format('woff2');font-display:swap;font-weight:600}
+@font-face{font-family:Leaf;src:url('./leaf.woff2?v=photo-eb7858e3') format('woff2');font-display:swap;font-weight:450}
 @font-face{font-family:Ticket;src:url('./ticket.woff2') format('woff2');font-display:swap;font-weight:500}
 @supports(font-variation-settings:normal){
   @font-face{font-family:Ticket;src:url('./ticket.woff2') format('woff2');font-display:swap;font-weight:300 700}
@@ -319,9 +319,9 @@ aside h2{font-size:29px;letter-spacing:.03em}aside .primary{font-size:17px}
 #frameMode button{height:46px;letter-spacing:.055em;flex:1;font-size:15px;color:#a3adc8;border-bottom:2px solid transparent;margin-bottom:-1px}
 #frameMode button[aria-pressed=true]{border-color:var(--cream);color:var(--cream)}
 @media(max-width:360px),(max-height:650px){#monthPick{font-size:12px;padding:0 4px}#monthThumb{width:26px;height:26px}#removeMonth{width:32px}#frameMode{margin-top:0}}
-@font-face{font-family:Block;src:url('./block.woff2?v=guide-dddd0d64') format('woff2');font-display:swap;font-weight:600}
+@font-face{font-family:Block;src:url('./block.woff2?v=photo-eb7858e3') format('woff2');font-display:swap;font-weight:600}
 @font-face{font-family:Slant;src:url('./slant.woff2') format('woff2');font-display:swap;font-weight:400}
-@font-face{font-family:Wish;src:url('./wish.woff2?v=guide-dddd0d64') format('woff2');font-display:swap;font-weight:350 600}
+@font-face{font-family:Wish;src:url('./wish.woff2?v=photo-eb7858e3') format('woff2');font-display:swap;font-weight:350 600}
 [data-view=poster] #studio{opacity:1}
 [data-view=poster] #face{box-shadow:0 1px 2px #01060f40,0 13px 24px -8px #010612aa,0 30px 55px -27px #03091499}
 [data-layout="2"] #face,[data-layout="6"]:not([data-bleed=true]) #face{box-shadow:none;filter:drop-shadow(0 8px 9px #00071683)}
@@ -763,4 +763,30 @@ svg[data-cord] image{stroke:none;pointer-events:none}
 }
 @media(min-height:355px){
   [data-spread=wide] .mast.home #verse{display:block}
+}
+
+/* Woven lettering on the pale twill. The real text keeps its natural width. */
+.primary .woven{
+  display:inline-block;position:relative;pointer-events:none;white-space:nowrap;
+  padding:1px 0;line-height:1.26;letter-spacing:.084em;
+}
+.primary .woven.threaded{
+  background:transparent center/100% 100% no-repeat;
+  color:transparent;text-shadow:none;
+  filter:drop-shadow(0 .48px .25px #fffdf1a3);
+}
+.ticket #fresh:not([hidden])+#start .woven{letter-spacing:.045em}
+@supports (-webkit-background-clip:text){
+  .pick,#pickName,#prevName,#nextName,#completeAll,#fabricName{
+    background-image:repeating-linear-gradient(115deg,#fff9e6 0,#fff8ea .48px,#c7bdaa 1.09px,#f6efdf 1.55px);
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  }
+  #scene #fabricName{
+    background-image:repeating-linear-gradient(115deg,var(--ribbon-ink) 0,var(--ribbon-ink) .65px,#907e6d 1.14px,var(--ribbon-ink) 1.65px);
+  }
+}
+@media(forced-colors:active){
+  .primary .woven.threaded,.pick,#pickName,#prevName,#nextName,#completeAll,#fabricName{
+    color:inherit;-webkit-text-fill-color:currentColor;background:none!important;filter:none;
+  }
 }
