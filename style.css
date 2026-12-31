@@ -56,7 +56,7 @@ body:not([data-view=home]) #lockup{width:66px}
 #notice{bottom:calc(var(--bottom) + 92px);max-width:88%;border-radius:16px;padding:13px 20px;color:white;background:#171716f2;left:50%;width:max-content;transform:translateX(-50%);z-index:6}
 [data-standalone=true] main{padding-top:16px;padding-top:max(16px,calc(env(safe-area-inset-top) + 6px));padding-bottom:max(14px,env(safe-area-inset-bottom))}
 footer{padding-bottom:8px}
-.mast{position:relative;flex:none;text-align:center;margin:9px 0 0;padding-bottom:4px}
+.mast{position:relative;flex:none;text-align:center;margin:12px 0 0;padding-bottom:4px}
 h1{width:78%;max-width:360px;margin:0 auto;transform:rotate(-3deg);line-height:1}
 h1>*{display:block;width:100%;height:auto}
 .mast p{font-weight:400;font-size:13px;letter-spacing:.14em;margin:12px 0 5px .9em}
@@ -196,7 +196,7 @@ footer>section{animation:show .48s ease-out both}
 #drawing #art{pointer-events:auto}
 [data-view=poster] #drawing{visibility:hidden}
 
-@media(max-height:780px){:root{--action:54px}.hero{margin:9px 0 19px}footer{padding-bottom:6px}.caption{margin-bottom:7px}h1{width:75%}.mast{margin-top:0}}
+@media(max-height:780px){:root{--action:54px}.hero{margin:9px 0 19px}footer{padding-bottom:6px}.caption{margin-bottom:7px}h1{width:75%}.mast{margin-top:8px}}
 @media(max-height:700px){:root{--action:50px}.hero{margin:6px 0 16px}.caption{height:42px;margin-bottom:4px}.mast p{margin-top:5px;font-size:12px}h1{width:65%}}
 @media(max-height:615px){.hero p{font-size:11px}.caption{height:40px}#months button.selected{font-size:9px}#key small{font-size:11px}.mast{padding:0}h1{width:56%}}
 @media(max-width:370px){:root{--edge:5%}#restart{margin-left:1px}#heading{margin-left:3px!important}.bar>.primary{font-size:14px}#months button{gap:3px;font-size:11px}.actions input::placeholder{font-size:13px}.hero p{font-size:11px}}
@@ -324,7 +324,7 @@ aside h2{font-size:29px;letter-spacing:.03em}aside .primary{font-size:17px}
 [data-view=poster] #studio{opacity:1}
 [data-view=poster] #face{box-shadow:0 1px 2px #01060f40,0 13px 24px -8px #010612aa,0 30px 55px -27px #03091499}
 [data-layout="2"] #face,[data-layout="6"]:not([data-bleed=true]) #face{box-shadow:none;filter:drop-shadow(0 8px 9px #00071683)}
-[data-view=poster] #editions{--proofW:55px;--proofH:72px;width:100%;max-width:375px;margin:21px auto 40px}
+[data-view=poster] #editions{--proofW:55px;--proofH:72px;width:100%;max-width:375px;margin:16px auto 49px}
 #editions button{height:var(--proofH)}
 [data-view=poster] .bar.actions{--reverse:#101b37}
 [data-view=poster] .field{flex:0 0 44%;margin-right:6%}
@@ -348,11 +348,11 @@ aside h2{font-size:29px;letter-spacing:.03em}aside .primary{font-size:17px}
 #finishMode button[aria-pressed=true]:before{background:currentColor;box-shadow:inset 0 0 0 2.5px var(--edge-color)}
 [data-layout="6"] .poster .field,[data-layout="6"] #greetings,body:not([data-layout="6"]) #finishMode,body:not([data-layout="6"]) #instruction{display:none}
 @media(max-width:376px),(max-height:740px){
-  [data-view=poster] #editions{--proofW:52px;--proofH:68px;margin:18px auto 38px}
+  [data-view=poster] #editions{--proofW:52px;--proofH:68px;margin:14px auto 47px}
   #finishMode button{font-size:13px;margin-right:12px}
 }
 @media(max-width:340px),(max-height:610px){
-  [data-view=poster] #editions{--proofW:45px;--proofH:58px;margin:15px auto 34px}#finishMode button{margin-right:8px}
+  [data-view=poster] #editions{--proofW:45px;--proofH:58px;margin:11px auto 45px}#finishMode button{margin-right:8px}
   #editions canvas{border-radius:5px}
   #save{padding:0 5%}#monthControl{left:47.5%}
 }
@@ -585,15 +585,18 @@ svg[data-cord]{stroke-linecap:round;stroke-linejoin:round;stroke-width:2.5}
  #save .collect{width:22px;margin-left:5px}
 }
 
-/* The paper sits above both fading inks and behind every thread and control.
-   Viewport positioning includes the space outside the narrow stage. */
-#grain{position:fixed;top:0;left:0;right:0;bottom:0;pointer-events:none}
-html,#grain,#framing,aside:not(#framing)>div{
+/* Safari can retain the first toolbar tint for screen-sized fixed layers.
+   Keep both page backgrounds solid. The two paper prints share an origin
+   at the window's left edge, even outside the centred stage. */
+#grain,body:before{position:absolute;top:0;bottom:0;left:0;width:100%;pointer-events:none}
+#grain,body:before,#framing,aside:not(#framing)>div{
   background-image:var(--paper-grain,none);background-size:128px 128px;background-repeat:repeat
 }
 /* Beyond the phone column, let the ink end softly on the matching dye.
    The independent grain layer is never masked. */
 @media(min-width:497px){
+  body:before{content:""}
+  #grain{width:100vw;left:calc(50% - 50vw)}
   #studio,#lastInk{
     -webkit-mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent);
     mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent)
@@ -629,4 +632,88 @@ html,#grain,#framing,aside:not(#framing)>div{
   [data-view=poster] header #adjust svg{display:none}
   [data-view=poster] header #adjust{min-width:36px;margin-left:0}
   [data-view=poster] header #printNumber{display:none}
+}
+
+/* The browser may place controls on either long edge of a folded phone. */
+[data-standalone=true] main{
+  padding-left:max(0px,env(safe-area-inset-left));
+  padding-right:max(0px,env(safe-area-inset-right))
+}
+@media(min-width:560px) and (min-height:790px) and (max-width:760px){
+  main{max-width:552px}
+}
+@media(max-width:500px) and (min-height:541px) and (max-height:640px){
+  .mast.home h1{width:53%}
+  .mast.home #verse{font-size:16px;margin-top:7px;margin-bottom:0}
+  .mast.home{margin-top:5px}
+  .caption{margin-bottom:5px;height:40px}
+  footer{padding-bottom:4px}
+  [data-view=poster] #editions{--proofW:42px;--proofH:53px;margin:10px auto 45px}
+}
+/* The same DOM and canvas follow the workspace between displays. */
+[data-spread=wide] main,[data-spread=stack] main{
+  display:grid;max-width:none;grid-template-columns:var(--fold-line) minmax(0,1fr);
+  grid-template-rows:auto minmax(0,1fr)
+}
+[data-spread] main>header{min-width:0}
+[data-spread=wide] main>header{grid-area:1/1/2/3;padding-left:4%}
+[data-spread=wide][data-standalone=true] main>header{padding-right:4%}
+[data-spread=wide] #scene{grid-area:2/1/-1/2;min-width:0}
+[data-spread=wide] footer,[data-spread=stack] footer{
+  grid-area:2/2/-1/3;align-self:center;justify-self:center;
+  width:89%;max-width:411px;min-width:0;padding:0
+}
+[data-spread=wide][data-view=home] main{grid-template-rows:auto minmax(0,43fr) minmax(0,57fr)}
+[data-spread=wide] .mast.home,[data-spread=stack] .mast.home{
+  display:block;grid-area:2/2/3/3;margin:0;padding:0;align-self:end;min-width:0
+}
+[data-spread=wide] .mast h1,[data-spread=stack] .mast h1{width:80%}
+[data-spread=wide] .mast #verse,[data-spread=stack] .mast #verse{margin:12px 0 19px}
+[data-spread=wide][data-view=home] footer,[data-spread=stack][data-view=home] footer{
+  grid-row:3;align-self:start
+}
+[data-spread=wide][data-view=edit] #scene{grid-column:1/-1}
+[data-spread=wide][data-view=edit] footer,[data-spread=stack][data-view=edit] footer{
+  align-self:end;margin-bottom:clamp(12px,calc(50vh - 195px),180px)
+}
+[data-spread=stack][data-view=edit] footer{margin-bottom:clamp(12px,calc(25vh - 155px),120px)}
+[data-spread=stack] main{
+  grid-template-columns:minmax(0,1fr);grid-template-rows:var(--fold-line) minmax(0,1fr)
+}
+[data-spread=stack] main>header{grid-area:1/1/2/2;align-self:start}
+[data-spread=stack] #scene{grid-area:1/1/2/2;margin:52px 0 14px}
+[data-spread=stack][data-view=edit] #scene{grid-row:1/-1;margin-bottom:0}
+[data-spread=stack][data-view=home] main{grid-template-rows:var(--fold-line) minmax(0,43fr) minmax(0,57fr)}
+[data-spread=stack] .mast.home,[data-spread=stack] footer{grid-column:1}
+[data-spread=stack] .mast h1{max-width:324px}
+@media(max-width:763px){
+  [data-spread=wide] footer{width:91%}
+  [data-spread=wide] .mast #verse{font-size:16px;margin:6px 0 10px}
+  [data-spread=wide] .caption #prevName,[data-spread=wide] .caption #nextName,
+  [data-spread=wide] #revise svg,[data-spread=wide] #undo svg{display:none}
+  [data-spread=wide] .caption #prev,[data-spread=wide] .caption #next{width:15%}
+  [data-spread=wide] #photoWays>*{font-size:12px;letter-spacing:0}
+  [data-spread=wide] #photoWays svg{margin-right:3px;width:16px}
+  [data-spread=wide] .memory{height:92px;display:grid;grid-template-columns:1fr 1fr;gap:4px}
+  [data-spread=wide] .memory .field{grid-column:span 2}
+  [data-spread=wide] #undo:has(+#completeAll[hidden]){grid-column:span 2}
+  [data-spread=wide] .hero{gap:10px;flex-direction:column;margin-bottom:18px}
+  [data-spread=wide] #finishMode{margin-right:2%;flex-basis:52%}
+  [data-spread=wide] #finishMode button{font-size:12px;margin-right:9px}
+  [data-spread=wide] #save{font-size:14px}
+  [data-spread=wide] #wish{font-size:15px;letter-spacing:0}
+  [data-spread=wide] #captions,[data-spread=wide] #shuffleWish{font-size:12px;margin-left:6px}
+  [data-spread=wide] #editions button:after{font-size:11px;letter-spacing:0}
+}
+@media(max-height:490px){
+  [data-spread=wide] .mast.home h1{width:76%;max-width:246px}
+  [data-spread=wide] .mast.home #verse{font-size:16px;margin:6px 0 10px}
+  [data-spread=wide][data-view=poster] #editions{--proofW:42px;--proofH:54px;margin:14px auto 42px}
+  [data-spread=wide] #editions canvas{display:block}
+  [data-spread=wide] #editions button:after{top:calc(100% + 8px)}
+  [data-spread=wide] #editions button[aria-pressed=true]:before{top:calc(100% + 26px)}
+  [data-spread=wide] .memory{height:88px}
+}
+@media(min-height:355px){
+  [data-spread=wide] .mast.home #verse{display:block}
 }
